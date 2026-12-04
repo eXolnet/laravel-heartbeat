@@ -11,7 +11,7 @@ jobs:
       matrix:
         php: [8.3, 8.4, 8.5, 8.6]
         laravel: [12.*, 13.*]
-        phpunit: [11.*, 12.*]
+        phpunit: [12.*, 13.*]
         dependency-version: [prefer-lowest, prefer-stable]
         include:
           - laravel: 12.*
@@ -19,10 +19,9 @@ jobs:
           - laravel: 13.*
             testbench: 11.*
         exclude:
-          - laravel: 12.*
-            phpunit: 12.*
-          - laravel: 13.*
-            phpunit: 11.*
+          # PHPUnit 13 requires PHP >= 8.4.1
+          - php: 8.3
+            phpunit: 13.*
 
     name: P${{ matrix.php }} - L${{ matrix.laravel }} - U${{ matrix.phpunit }} - ${{ matrix.dependency-version }}
 
